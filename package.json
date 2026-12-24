@@ -1,0 +1,34 @@
+{
+  "name": "qqmusic-to-bilibili-fav",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"pnpm run dev:server\" \"pnpm run dev:web\"",
+    "dev:server": "node --watch --import tsx server/index.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "tsx server/index.ts",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "hono": "^4.12.9",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.30"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2.103",
+    "@types/node": "^22.15.3",
+    "@types/qrcode": "^1.5.5",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "unocss": "^66.6.0",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.0",
+    "vue-tsc": "^3.2.5"
+  }
+}
